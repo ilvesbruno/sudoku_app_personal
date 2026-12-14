@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sudoku">
+  <meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17181c" media="(prefers-color-scheme: dark)">
+  <title>Sudoku</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="bar">
+      <button id="btn-new" class="pill">New</button>
+      <div class="info">
+        <span id="level">Easy</span>
+        <span id="mistakes"></span>
+      </div>
+      <button id="btn-pause" class="pill timer"><span id="timer">0:00</span> <span aria-hidden="true">❚❚</span></button>
+      <button id="btn-settings" class="pill icon" aria-label="Settings">⚙︎</button>
+    </header>
+
+    <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+
+    <nav class="tools">
+      <button id="btn-undo"><span>↶</span>Undo</button>
+      <button id="btn-erase"><span>⌫</span>Erase</button>
+      <button id="btn-notes"><span>✎</span>Notes <b id="notes-state">off</b></button>
+      <button id="btn-fill"><span>⋯</span>Fill notes</button>
+      <button id="btn-hint"><span>?</span>Hint</button>
+    </nav>
+    <p id="hint-text" class="hint" hidden></p>
+    <div id="pad" class="pad"></div>
+    <p class="tip">Long-press a number to lock it, then tap cells.</p>
+  </main>
+
+  <dialog id="dlg-new">
+    <h2>New game</h2>
+    <div id="levels" class="levels"></div>
+    <button class="secondary" data-close>Cancel</button>
+  </dialog>
+
+  <dialog id="dlg-settings">
+    <h2>Settings</h2>
+    <label><input type="checkbox" id="set-mistakeFeedback"> Show mistakes</label>
+    <label><input type="checkbox" id="set-showTimer"> Show timer</label>
+    <label><input type="checkbox" id="set-highlightMatching"> Highlight matching numbers</label>
+    <label>Theme
+      <select id="set-theme">
+        <option value="auto">Match phone</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <button data-close>Done</button>
+  </dialog>
+
+  <dialog id="dlg-pause">
+    <h2>Paused</h2>
+    <button data-close>Resume</button>
+  </dialog>
+
+  <dialog id="dlg-win">
+    <h2 id="win-title">Solved!</h2>
+    <p id="win-text"></p>
+    <button id="btn-win-new">New game</button>
+  </dialog>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
